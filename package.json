@@ -6,5 +6,8 @@
   "scripts": {
     "start": "vercel dev"
   },
-  "dependencies": {}
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "resend": "^4.0.0"
+  }
 }
