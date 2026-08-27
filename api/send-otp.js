@@ -43,8 +43,7 @@ export default async function handler(req, res) {
     const resendResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: EMAIL_FROM, to: normalizedEmail, subject: "Carta verification code", html })
-    });
+body: JSON.stringify({ from: EMAIL_FROM, to: normalizedEmail, reply_to: process.env.REPLY_TO, subject: "Carta verification code", html })    });
 
     const resendData = await resendResponse.json().catch(() => ({}));
     if (!resendResponse.ok) return json(res, 502, { ok: false, error: "Email failed", details: resendData });
